@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ruozhen (Sophia) Ren Photography</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Slideshow hero: background image will change every few seconds -->
+    <section class="hero">
+        <img id="slideshow-image" src="images/hero.jpg" alt="Featured photography" />
+        <div class="hero-overlay">
+            <h1>Through the Eyes of Ruozhen (Sophia) Ren</h1>
+            <p class="quote"><span id="quote-text">Look and think before opening the shutter. The heart and mind are the true lens of the camera.</span><br><span id="quote-author" class="quote-author">— Yousuf Karsh</span></p>
+        </div>
+        <!-- Manual navigation arrows -->
+        <button class="slide-btn prev" aria-label="Previous slide">&#10094;</button>
+        <button class="slide-btn next" aria-label="Next slide">&#10095;</button>
+        <!-- Overlay navigation sits on top of the slideshow -->
+        <nav class="overlay-nav">
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="landscape.html">Landscape</a></li>
+                <li><a href="people.html">People</a></li>
+                <li><a href="watersplash.html">Water Splash</a></li>
+                <li><a href="light.html">Light</a></li>
+                <li><a href="animal.html">Animal</a></li>
+                <li><a href="nature.html">Nature</a></li>
+                <li><a href="street.html">Street</a></li>
+            </ul>
+        </nav>
+    </section>
+
+    <!-- JavaScript for slideshow: images will rotate every 3 seconds -->
+    <script>
+        // Define the slides with associated quotes and authors
+        const slides = [
+            {
+                src: 'images/hero.jpg',
+                quote: 'Great photography is about depth of feeling, not depth of field.',
+                author: 'Peter Adams'
+            },
+            {
+                src: 'images/hero2.jpg',
+                quote: 'Look and think before opening the shutter. The heart and mind are the true lens of the camera.',
+                author: 'Yousuf Karsh'
+            },
+            {
+                src: 'images/hero3.jpg',
+                quote: "You don't take a photograph, you make it",
+                author: 'Ansel Adams'
+            }
+        ];
+
+        let currentSlide = 0;
+        const slideshowImage = document.getElementById('slideshow-image');
+        const quoteText = document.getElementById('quote-text');
+        const quoteAuthor = document.getElementById('quote-author');
+
+        function updateSlide() {
+            const slide = slides[currentSlide];
+            slideshowImage.src = slide.src;
+            quoteText.textContent = slide.quote;
+            quoteAuthor.textContent = '— ' + slide.author;
+        }
+
+        function showNextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlide();
+        }
+
+        function showPrevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlide();
+        }
+
+        // Set up automatic slideshow with 5 second intervals
+        setInterval(showNextSlide, 5000);
+
+        // Attach event listeners to manual navigation buttons
+        document.querySelector('.slide-btn.next').addEventListener('click', showNextSlide);
+        document.querySelector('.slide-btn.prev').addEventListener('click', showPrevSlide);
+
+        // Initialize the first slide
+        updateSlide();
+    </script>
+</body>
+</html>

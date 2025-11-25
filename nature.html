@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nature Photography - Sophia Ren</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <nav>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="landscape.html">Landscape</a></li>
+            <li><a href="people.html">People</a></li>
+            <li><a href="watersplash.html">Water Splash</a></li>
+            <li><a href="light.html">Light</a></li>
+            <li><a href="animal.html">Animal</a></li>
+            <li><a href="nature.html">Nature</a></li>
+            <li><a href="street.html">Street</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="content-box">
+            <h2>Nature Photography</h2>
+            <p style="text-align:center;">
+                Celebrating the diversity of the natural world. Flowers, forests, and
+                the subtle details that make nature so captivating.
+            </p>
+        <div class="gallery">
+                <!-- Dynamic nature images served via loremflickr tags -->
+                <img src="https://loremflickr.com/600/400/nature" alt="Nature photo 1" />
+                <img src="https://loremflickr.com/600/400/flora" alt="Nature photo 2" />
+                <img src="https://loremflickr.com/600/400/forest" alt="Nature photo 3" />
+                <img src="https://loremflickr.com/600/400/flowers" alt="Nature photo 4" />
+                <img src="https://loremflickr.com/600/400/plants" alt="Nature photo 5" />
+                <img src="https://loremflickr.com/600/400/meadow" alt="Nature photo 6" />
+            </div>
+        </div>
+        <!-- Separator and contact section -->
+        <hr class="separator">
+        <div class="content-box">
+            <h2>Contact</h2>
+            <p>Feel free to reach out to me or follow my work using the links below:</p>
+            <ul class="contact-list">
+                <li><strong>Email:</strong> <a href="mailto:sophiaren07@gmail.com">sophiaren07@gmail.com</a></li>
+                <li><strong>Instagram:</strong> <a href="https://instagram.com/eyesofsophiaren" target="_blank">@eyesofsophiaren</a></li>
+            </ul>
+        </div>
+    </main>
+    <!-- Modal structure for enlarged images -->
+    <div id="imgModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage" />
+    </div>
+    <script>
+        // Image modal functionality for gallery images
+        const modal = document.getElementById('imgModal');
+        const modalImg = document.getElementById('modalImage');
+        const closeModal = modal.querySelector('.close');
+        document.querySelectorAll('.gallery img').forEach((img) => {
+            img.addEventListener('click', () => {
+                modal.style.display = 'flex';
+                modalImg.src = img.src;
+            });
+        });
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+    </script>
+    <footer>
+        <p>© 2025 Ruozhen (Sophia) Ren. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,377 @@
+/* Basic reset */
+html, body, div, span, applet, object, iframe,
+ h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+ a, abbr, acronym, address, big, cite, code,
+ del, dfn, em, img, ins, kbd, q, s, samp,
+ small, strike, strong, sub, sup, tt, var,
+ b, u, i, center,
+ dl, dt, dd, ol, ul, li,
+ fieldset, form, label, legend,
+ table, caption, tbody, tfoot, thead, tr, th, td,
+ article, aside, canvas, details, embed,
+ figure, figcaption, footer, header, hgroup,
+ menu, nav, output, ruby, section, summary,
+ time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+/* Set up the body */
+body {
+  line-height: 1;
+  font-family: Arial, sans-serif;
+  /* A warm, creamy background derived from the colours in the hero image */
+  background-color: #fdf4e9;
+  color: #333;
+}
+
+/*
+ * Hero section
+ *
+ * The homepage hero occupies the top of the page and uses a full‑width
+ * background image supplied by the user.  A semi‑transparent overlay
+ * darkens the image slightly so that white text remains legible.  The
+ * overlay container is centered within the hero and contains the
+ * photography title as well as an inspirational quote.  The author
+ * attribution beneath the quote is slightly smaller and less prominent.
+ */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 500px;
+  /* For the slideshow on the home page a full‑height container is needed.  The image is provided
+     via an <img> tag rather than as a CSS background. */
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Dark overlay to improve contrast for text */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 0;
+}
+
+/* Container for hero text – positioned above the dark overlay */
+.hero-overlay {
+  position: relative;
+  z-index: 1;
+  padding: 0 1.5rem;
+  max-width: 80%;
+  /* Position the overlay near the top of the hero so the title and quote
+     don’t obscure the main subject (e.g., the butterfly).  This margin
+     creates space from the top of the viewport. */
+  /* Position overlay a bit lower to create space between the title/quote and the top edge.
+     The additional 1cm value gives roughly 37px of extra space. */
+  margin-top: calc(4vh + 1cm);
+}
+
+.hero-overlay h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.hero-overlay .quote {
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.hero-overlay .quote-author {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+/* Ensure the slideshow image fills the hero container */
+.hero img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Category buttons below the hero */
+.category-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 2rem auto;
+  max-width: 1000px;
+}
+
+.circle-button {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background-color: #a55133;
+  color: #fff8ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.circle-button:hover {
+  background-color: #c16e2b;
+  transform: scale(1.08);
+}
+
+/* Manual slideshow navigation buttons */
+.slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background-color 0.3s ease;
+}
+
+.slide-btn:hover {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.slide-btn.prev {
+  left: 20px;
+}
+
+.slide-btn.next {
+  right: 20px;
+}
+
+/* Navigation bar */
+/* Warm earth‑tone navigation bar inspired by the butterfly photo */
+nav {
+  background-color: #8b3a3a;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+nav li {
+  margin: 0;
+}
+
+nav a {
+  display: block;
+  padding: 1rem 1.5rem;
+  color: #fdf4e9;
+  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  font-weight: bold;
+}
+
+nav a:hover {
+  background-color: #a55133;
+  transform: translateY(-2px);
+}
+
+/* Overlay navigation used on the home page */
+.overlay-nav {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: none;
+  z-index: 2;
+}
+.overlay-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+.overlay-nav li {
+  margin: 0;
+}
+.overlay-nav a {
+  display: block;
+  padding: 0.5rem 0.8rem;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+.overlay-nav a:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Main content area */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Content boxes used for text sections */
+.content-box {
+  background-color: #fff8ec;
+  border-radius: 8px;
+  border: 1px solid #f0d6b5;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Contact list styling */
+.contact-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.contact-list li {
+  margin-bottom: 0.5rem;
+}
+
+.contact-list a {
+  color: #1e3c72;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.contact-list a:hover {
+  text-decoration: underline;
+}
+
+/* Honors list styling */
+.honors-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.honors-list li {
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+main h2 {
+  margin-bottom: 1rem;
+  text-align: center;
+  font-size: 2rem;
+  color: #8b3a3a;
+}
+
+main p {
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+/* Gallery layout */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  cursor: pointer; /* Make gallery images clickable */
+}
+
+/* Horizontal separator used above contact sections on gallery pages */
+.separator {
+  border: none;
+  height: 2px;
+  background-color: #333;
+  margin: 2rem 0;
+}
+
+/* Modal for enlarged gallery images */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed;
+  z-index: 100; /* Sit above other content */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.8);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  max-width: 80%;
+  max-height: 80%;
+  margin: auto;
+  display: block;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Close button for modal */
+.modal .close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 3rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.modal .close:hover {
+  color: #bbb;
+}
+
+/* Footer styling */
+footer {
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
